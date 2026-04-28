@@ -1,0 +1,11 @@
+fastapi
+email-validator
+uvicorn[standard]
+sqlalchemy[asyncio]
+asyncpg
+pydantic-settings
+alembic
+pytest
+pytest-asyncio
+httpx
+structlog

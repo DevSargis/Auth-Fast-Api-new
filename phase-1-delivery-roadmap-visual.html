@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Customer Portal Phase 1 - Visual Roadmap</title>
+  <style>
+    :root {
+      --ink: #14213d;
+      --muted: #5f6c7b;
+      --paper: #f7f3ea;
+      --card: #ffffff;
+      --line: #d7c8aa;
+      --blue: #1d4ed8;
+      --teal: #0f766e;
+      --green: #15803d;
+      --amber: #b45309;
+      --red: #b91c1c;
+      --purple: #6d28d9;
+      --shadow: 0 18px 45px rgba(20, 33, 61, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at top left, rgba(29, 78, 216, 0.12), transparent 32rem),
+        radial-gradient(circle at top right, rgba(15, 118, 110, 0.12), transparent 28rem),
+        var(--paper);
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.45;
+    }
+
+    main {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 42px 0 64px;
+    }
+
+    h1,
+    h2,
+    h3 {
+      margin: 0;
+      line-height: 1.05;
+    }
+
+    h1 {
+      max-width: 900px;
+      font-size: clamp(42px, 7vw, 86px);
+      letter-spacing: -0.06em;
+    }
+
+    h2 {
+      margin-top: 56px;
+      font-size: clamp(28px, 4vw, 46px);
+      letter-spacing: -0.04em;
+    }
+
+    h3 {
+      font-size: 21px;
+    }
+
+    p {
+      margin: 10px 0 0;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .hero-copy,
+    .summary-card,
+    .card,
+    .wave,
+    .panel {
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(215, 200, 170, 0.9);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+
+    .hero-copy {
+      padding: 34px;
+      border-radius: 32px;
+    }
+
+    .tag {
+      display: inline-block;
+      margin-bottom: 18px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: #14213d;
+      color: #fff;
+      font-size: 13px;
+      font-family: Verdana, sans-serif;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .subtitle {
+      max-width: 780px;
+      color: var(--muted);
+      font-size: 22px;
+    }
+
+    .summary-card {
+      padding: 26px;
+      border-radius: 32px;
+      display: grid;
+      align-content: center;
+      gap: 18px;
+    }
+
+    .metric {
+      padding: 18px;
+      border-radius: 22px;
+      background: #f8fafc;
+      border-left: 8px solid var(--blue);
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 38px;
+      line-height: 1;
+      letter-spacing: -0.05em;
+    }
+
+    .metric span {
+      color: var(--muted);
+      font-family: Verdana, sans-serif;
+      font-size: 13px;
+      text-transform: uppercase;
+    }
+
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 24px;
+    }
+
+    .card {
+      min-height: 210px;
+      padding: 26px;
+      border-radius: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 10px;
+      background: var(--accent);
+    }
+
+    .card ul,
+    .wave ul,
+    .panel ul {
+      margin: 14px 0 0;
+      padding-left: 18px;
+    }
+
+    .card li,
+    .wave li,
+    .panel li {
+      margin: 6px 0;
+    }
+
+    .timeline {
+      position: relative;
+      display: grid;
+      gap: 18px;
+      margin-top: 24px;
+    }
+
+    .wave {
+      display: grid;
+      grid-template-columns: 110px 210px 1fr;
+      gap: 22px;
+      align-items: center;
+      padding: 24px;
+      border-radius: 28px;
+      border-left: 12px solid var(--accent);
+    }
+
+    .days {
+      font-size: 44px;
+      font-weight: 700;
+      letter-spacing: -0.06em;
+    }
+
+    .days span {
+      display: block;
+      color: var(--muted);
+      font-family: Verdana, sans-serif;
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .bar {
+      height: 15px;
+      margin-top: 14px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #e8ddc8;
+    }
+
+    .bar div {
+      height: 100%;
+      width: var(--width);
+      background: var(--accent);
+      border-radius: inherit;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      margin-top: 24px;
+    }
+
+    .panel {
+      padding: 26px;
+      border-radius: 28px;
+    }
+
+    .scope-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 16px;
+      font-family: Verdana, sans-serif;
+      font-size: 14px;
+    }
+
+    .scope-item {
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: #f8fafc;
+      border: 1px solid #e5e7eb;
+    }
+
+    .yes {
+      border-left: 6px solid var(--green);
+    }
+
+    .no {
+      border-left: 6px solid var(--red);
+    }
+
+    .dependency {
+      display: grid;
+      grid-template-columns: repeat(9, minmax(92px, 1fr));
+      gap: 8px;
+      margin-top: 24px;
+      font-family: Verdana, sans-serif;
+      font-size: 12px;
+      text-align: center;
+    }
+
+    .step {
+      min-height: 86px;
+      padding: 12px 8px;
+      display: grid;
+      place-items: center;
+      border-radius: 18px;
+      color: #fff;
+      background: var(--accent);
+      box-shadow: 0 8px 20px rgba(20, 33, 61, 0.12);
+      position: relative;
+    }
+
+    .step:not(:last-child)::after {
+      content: ">";
+      position: absolute;
+      right: -12px;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    table {
+      width: 100%;
+      margin-top: 18px;
+      border-collapse: collapse;
+      overflow: hidden;
+      border-radius: 18px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+      font-family: Verdana, sans-serif;
+      font-size: 13px;
+    }
+
+    th,
+    td {
+      padding: 14px 16px;
+      border-bottom: 1px solid #e7dec9;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--ink);
+      color: #fff;
+      font-weight: 700;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .note {
+      margin-top: 18px;
+      padding: 18px 22px;
+      border-radius: 22px;
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      color: #7c2d12;
+      font-family: Verdana, sans-serif;
+      font-size: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .hero,
+      .flow,
+      .split {
+        grid-template-columns: 1fr;
+      }
+
+      .wave {
+        grid-template-columns: 1fr;
+      }
+
+      .dependency {
+        grid-template-columns: 1fr;
+      }
+
+      .step:not(:last-child)::after {
+        content: "v";
+        right: auto;
+        bottom: -18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="tag">Phase 1 Roadmap</span>
+        <h1>Foundation first. One visible customer page.</h1>
+        <p class="subtitle">Phase 1 builds the secure platform base and the MDR Threat Overview. It does not build the full portal.</p>
+      </div>
+      <aside class="summary-card">
+        <div class="metric">
+          <strong>104</strong>
+          <span>effort-days</span>
+        </div>
+        <div class="metric" style="border-left-color: var(--teal)">
+          <strong>6</strong>
+          <span>delivery waves</span>
+        </div>
+        <div class="metric" style="border-left-color: var(--amber)">
+          <strong>1</strong>
+          <span>customer-facing module</span>
+        </div>
+      </aside>
+    </section>
+
+    <h2>What Gets Built</h2>
+    <section class="flow">
+      <article class="card" style="--accent: var(--blue)">
+        <h3>1. Secure Platform</h3>
+        <ul>
+          <li>Cloud Run</li>
+          <li>Cloud SQL PostgreSQL</li>
+          <li>GCP KMS</li>
+          <li>WAF, VPC, DNS</li>
+        </ul>
+      </article>
+      <article class="card" style="--accent: var(--teal)">
+        <h3>2. Data Connections</h3>
+        <ul>
+          <li>Google SecOps SOAR</li>
+          <li>Google SecOps SIEM</li>
+          <li>Microsoft Sentinel</li>
+          <li>Vertex AI</li>
+        </ul>
+      </article>
+      <article class="card" style="--accent: var(--purple)">
+        <h3>3. MDR Threat Page</h3>
+        <ul>
+          <li>BFF widget APIs</li>
+          <li>Aggregated data</li>
+          <li>Branded frontend</li>
+          <li>Live or staged data</li>
+        </ul>
+      </article>
+    </section>
+
+    <h2>104-Day Delivery Waves</h2>
+    <section class="timeline">
+      <article class="wave" style="--accent: var(--blue); --width: 50%">
+        <div class="days">13<span>days</span></div>
+        <h3>Wave 1<br />Plan + Delivery Setup</h3>
+        <p>Architecture, scope, Azure DevOps, repositories, pipelines, boards, and security gates.</p>
+        <div class="bar"><div></div></div>
+      </article>
+      <article class="wave" style="--accent: var(--teal); --width: 92%">
+        <div class="days">24<span>days</span></div>
+        <h3>Wave 2<br />Platform Skeleton</h3>
+        <p>GCP infrastructure, tenant provisioning path, backend API foundation, and PostgreSQL schema.</p>
+        <div class="bar"><div></div></div>
+      </article>
+      <article class="wave" style="--accent: var(--green); --width: 77%">
+        <div class="days">20<span>days</span></div>
+        <h3>Wave 3<br />Security + Access</h3>
+        <p>SAML, JWT, RBAC, tenant context, feature flags, CSP, secure cookies, and KMS key service.</p>
+        <div class="bar"><div></div></div>
+      </article>
+      <article class="wave" style="--accent: var(--amber); --width: 100%">
+        <div class="days">26<span>days</span></div>
+        <h3>Wave 4<br />Data Engine</h3>
+        <p>Outbound orchestration, retries, rate limits, circuit breakers, watcher service, and vendor integrations.</p>
+        <div class="bar"><div></div></div>
+      </article>
+      <article class="wave" style="--accent: var(--purple); --width: 62%">
+        <div class="days">16<span>days</span></div>
+        <h3>Wave 5<br />MDR Threat Overview</h3>
+        <p>Widget aggregation, BFF APIs, frontend configuration, branded MDR page, and live/staged data states.</p>
+        <div class="bar"><div></div></div>
+      </article>
+      <article class="wave" style="--accent: var(--red); --width: 19%">
+        <div class="days">5<span>days</span></div>
+        <h3>Wave 6<br />QA + Handover</h3>
+        <p>End-to-end testing, SAST sign-off, documentation, runbooks, and final handover evidence.</p>
+        <div class="bar"><div></div></div>
+      </article>
+    </section>
+
+    <h2>Dependency Line</h2>
+    <section class="dependency">
+      <div class="step" style="--accent: var(--blue)">Plan</div>
+      <div class="step" style="--accent: var(--blue)">DevOps</div>
+      <div class="step" style="--accent: var(--teal)">Infrastructure</div>
+      <div class="step" style="--accent: var(--teal)">Backend + DB</div>
+      <div class="step" style="--accent: var(--green)">Identity + Security</div>
+      <div class="step" style="--accent: var(--amber)">Data Engine</div>
+      <div class="step" style="--accent: var(--amber)">Integrations</div>
+      <div class="step" style="--accent: var(--purple)">MDR Page</div>
+      <div class="step" style="--accent: var(--red)">QA + Handover</div>
+    </section>
+
+    <h2>Scope Boundary</h2>
+    <section class="split">
+      <div class="panel">
+        <h3>In Phase 1</h3>
+        <div class="scope-grid">
+          <div class="scope-item yes">Staging tenant app</div>
+          <div class="scope-item yes">Cloud Run</div>
+          <div class="scope-item yes">PostgreSQL</div>
+          <div class="scope-item yes">KMS</div>
+          <div class="scope-item yes">SAML / JWT / RBAC</div>
+          <div class="scope-item yes">Feature flags</div>
+          <div class="scope-item yes">SOAR / SIEM / Sentinel</div>
+          <div class="scope-item yes">Vertex monthly insight</div>
+          <div class="scope-item yes">MDR BFF APIs</div>
+          <div class="scope-item yes">MDR Threat UI</div>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>Not In Phase 1</h3>
+        <div class="scope-grid">
+          <div class="scope-item no">Executive Dashboard</div>
+          <div class="scope-item no">Support portal</div>
+          <div class="scope-item no">MDR Ingestion page</div>
+          <div class="scope-item no">MDR Service Health</div>
+          <div class="scope-item no">Threat Intelligence pages</div>
+          <div class="scope-item no">Threat Hunting</div>
+          <div class="scope-item no">ASM page</div>
+          <div class="scope-item no">Reports page</div>
+          <div class="scope-item no">AI chatbot</div>
+          <div class="scope-item no">Production rollout</div>
+        </div>
+      </div>
+    </section>
+
+    <h2>Final Acceptance Checklist</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Area</th>
+          <th>Must Be True</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Infrastructure</td><td>Staging tenant can be created and removed using IaC/scripts.</td></tr>
+        <tr><td>Identity</td><td>SAML, JWT, RBAC, tenant context, and feature flags work.</td></tr>
+        <tr><td>Security</td><td>KMS secrets, CORS, HSTS, secure cookies, CSP, and nonces are verified.</td></tr>
+        <tr><td>Data</td><td>SOAR, SIEM, Sentinel, and Vertex jobs run in staging and track health.</td></tr>
+        <tr><td>MDR Page</td><td>Widgets are powered by BFF APIs and tenant-scoped data.</td></tr>
+        <tr><td>DevOps</td><td>Repos, boards, pipelines, policies, SAST gates, and docs exist.</td></tr>
+        <tr><td>Sign-off</td><td>No High/Critical findings remain and handover evidence is delivered.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="note">
+      PostgreSQL is treated as the Phase 1 database decision, even if older architecture notes mention MySQL.
+    </div>
+  </main>
+</body>
+</html>

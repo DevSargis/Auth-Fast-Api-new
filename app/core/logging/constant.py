@@ -1,0 +1,13 @@
+REQUEST_STARTED = "request_started"
+REQUEST_COMPLETED = "request_completed"
+REQUEST_FAILED = "request_failed"
+UNHANDLED_EXCEPTION = "unhandled_exception"
+EXCEPTION_TYPE = "exception_type"
+ERROR_INTERNAL_SERVER = "Internal server error"
+REQUEST_ID = "request_id"
+REQUEST_ID_HEADER = "X-Request-Id"
+
+METHOD = "method"
+PATH = "path"
+STATUS_CODE = "status_code"
+DURATION_MS = "duration_ms"
