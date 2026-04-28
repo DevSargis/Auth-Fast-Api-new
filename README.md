@@ -40,3 +40,4 @@ alembic revision -m "your migration name"
 ```
 
 Migration files are stored in `alembic/versions`.
+# Auth-Fast-Api-new
